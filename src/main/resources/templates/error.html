@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body>
+<div class="app-shell">
+    <div th:insert="~{fragments/sidebar :: sidebar}"></div>
+    <main class="main-content" id="mainContent">
+        <div class="mobile-bar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+            <span class="mobile-brand">Onyx</span>
+            <button class="theme-toggle mobile-toggle" id="themeToggleMobile" aria-label="Toggle theme"><i class="bi bi-sun-fill"></i><i class="bi bi-moon-fill"></i></button>
+        </div>
+        <div class="content-wrapper">
+            <div class="error-state">
+                <div class="error-code" th:text="${statusCode}">404</div>
+                <h1 class="error-title" th:text="${errorTitle}">Page Not Found</h1>
+                <p class="error-message" th:text="${errorMessage}">The page you're looking for doesn't exist.</p>
+                <a href="/jobs" class="btn btn-accent">Browse Jobs</a>
+            </div>
+        </div>
+        <div th:insert="~{fragments/footer :: footer}"></div>
+    </main>
+</div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>

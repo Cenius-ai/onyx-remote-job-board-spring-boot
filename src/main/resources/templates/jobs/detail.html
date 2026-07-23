@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body>
+<div class="app-shell">
+    <div th:insert="~{fragments/sidebar :: sidebar}"></div>
+
+    <main class="main-content" id="mainContent">
+        <div class="mobile-bar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <i class="bi bi-list"></i>
+            </button>
+            <span class="mobile-brand">Onyx</span>
+            <button class="theme-toggle mobile-toggle" id="themeToggleMobile" aria-label="Toggle theme">
+                <i class="bi bi-sun-fill"></i>
+                <i class="bi bi-moon-fill"></i>
+            </button>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Back link -->
+            <a href="/jobs" class="back-link"><i class="bi bi-arrow-left"></i> Back to listings</a>
+
+            <!-- Job header -->
+            <div class="detail-header">
+                <div class="detail-company-avatar" th:text="${#strings.substring(job.company, 0, 2)}">CO</div>
+                <div>
+                    <h1 class="detail-title" th:text="${job.title}">Job Title</h1>
+                    <div class="detail-company" th:text="${job.company}">Company</div>
+                </div>
+            </div>
+
+            <!-- Meta bar -->
+            <div class="detail-meta">
+                <span class="detail-meta-item"><i class="bi bi-geo-alt"></i> <span th:text="${job.location}">Location</span></span>
+                <span class="detail-meta-item" th:if="${job.remote}"><i class="bi bi-globe2"></i> Remote</span>
+                <span class="detail-meta-item"><i class="bi bi-calendar3"></i> Posted <span th:text="${#temporals.format(job.datePosted, 'MMMM d, yyyy')}">Date</span></span>
+            </div>
+
+            <!-- Skills -->
+            <div class="detail-skills">
+                <span th:each="skill : ${#strings.arraySplit(job.skills, ',')}" class="skill-tag skill-tag-lg" th:text="${#strings.trim(skill)}">Skill</span>
+            </div>
+
+            <!-- Description -->
+            <div class="detail-description">
+                <h2 class="detail-section-title">About the Role</h2>
+                <div class="detail-body" th:each="para : ${#strings.arraySplit(job.description, '\n\n')}" th:if="${!#strings.isEmpty(#strings.trim(para))}">
+                    <p th:text="${#strings.trim(para)}">Paragraph</p>
+                </div>
+            </div>
+        </div>
+
+        <div th:insert="~{fragments/footer :: footer}"></div>
+    </main>
+</div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>

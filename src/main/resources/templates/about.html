@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body>
+<div class="app-shell">
+    <div th:insert="~{fragments/sidebar :: sidebar}"></div>
+    <main class="main-content" id="mainContent">
+        <div class="mobile-bar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+            <span class="mobile-brand">Onyx</span>
+            <button class="theme-toggle mobile-toggle" id="themeToggleMobile" aria-label="Toggle theme"><i class="bi bi-sun-fill"></i><i class="bi bi-moon-fill"></i></button>
+        </div>
+        <div class="content-wrapper">
+            <div class="page-header">
+                <h1 class="page-title">About Onyx</h1>
+            </div>
+            <div class="about-content">
+                <div class="about-card">
+                    <i class="bi bi-gem about-icon"></i>
+                    <h2>Curated Remote Jobs</h2>
+                    <p>Onyx is a hand-curated job board focused exclusively on remote technology positions. We surface high-quality listings from companies that embrace distributed work — from early-stage startups to established enterprises.</p>
+                </div>
+                <div class="about-card">
+                    <i class="bi bi-lightning-charge-fill about-icon"></i>
+                    <h2>Zero Noise</h2>
+                    <p>No spam, no ghost listings, no recruiter spam. Every job on Onyx is a real remote tech role with clear skill requirements and transparent company information. Search by title, company, or specific skills to find exactly what you're looking for.</p>
+                </div>
+                <div class="about-card">
+                    <i class="bi bi-globe2 about-icon"></i>
+                    <h2>Remote-First</h2>
+                    <p>We believe the future of knowledge work is distributed. Onyx only lists positions that are fully remote or remote-first, helping you find work that fits your life — not the other way around.</p>
+                </div>
+            </div>
+            <p class="about-footer-text">Built with Spring Boot, Thymeleaf, and care. &copy; <span th:text="${currentYear}">2024</span> Onyx.</p>
+        </div>
+        <div th:insert="~{fragments/footer :: footer}"></div>
+    </main>
+</div>
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>

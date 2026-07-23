@@ -1,0 +1,24 @@
+<aside class="sidebar" id="sidebar" th:fragment="sidebar">
+    <div class="sidebar-brand">
+        <a href="/jobs" class="brand-link">
+            <span class="brand-icon">◆</span>
+            <span class="brand-text">Onyx</span>
+        </a>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="/jobs" class="nav-item" th:classappend="${pageActive == 'jobs' ? 'active' : ''}">
+            <i class="bi bi-briefcase-fill"></i>
+            <span>Jobs</span>
+        </a>
+        <a href="/about" class="nav-item" th:classappend="${pageActive == 'about' ? 'active' : ''}">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>About</span>
+        </a>
+    </nav>
+    <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+            <i class="bi bi-sun-fill" id="themeIconLight"></i>
+            <i class="bi bi-moon-fill" id="themeIconDark"></i>
+        </button>
+    </div>
+</aside>

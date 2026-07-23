@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body>
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <div th:insert="~{fragments/sidebar :: sidebar}"></div>
+
+    <!-- Main -->
+    <main class="main-content" id="mainContent">
+        <!-- Mobile bar -->
+        <div class="mobile-bar">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <i class="bi bi-list"></i>
+            </button>
+            <span class="mobile-brand">Onyx</span>
+            <button class="theme-toggle mobile-toggle" id="themeToggleMobile" aria-label="Toggle theme">
+                <i class="bi bi-sun-fill"></i>
+                <i class="bi bi-moon-fill"></i>
+            </button>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Header -->
+            <div class="page-header">
+                <h1 class="page-title">Remote Tech Jobs</h1>
+                <p class="page-subtitle" th:text="'Showing ' + ${#lists.size(jobs)} + ' of ' + ${totalJobs} + ' listings'">Showing jobs</p>
+            </div>
+
+            <!-- Search -->
+            <form class="search-bar" th:action="@{/jobs}" method="get">
+                <div class="search-input-group">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" name="search" class="search-input"
+                           placeholder="Search by title or company..."
+                           th:value="${search}" aria-label="Search jobs">
+                    <button type="submit" class="btn btn-accent">Search</button>
+                </div>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="skillFilter" class="filter-label">Skill</label>
+                        <select name="skill" id="skillFilter" class="filter-select" onchange="this.form.submit()">
+                            <option value="">All Skills</option>
+                            <option th:each="s : ${allSkills}" th:value="${s}" th:text="${s}"
+                                    th:selected="${selectedSkill != null && selectedSkill.equals(s)}">Skill</option>
+                        </select>
+                    </div>
+                    <div class="filter-group filter-check">
+                        <label class="filter-check-label">
+                            <input type="checkbox" name="remoteOnly" value="true"
+                                   th:checked="${remoteOnly}" onchange="this.form.submit()">
+                            <span>Remote Only</span>
+                        </label>
+                    </div>
+                    <th:block th:if="${search != null || selectedSkill != null || remoteOnly}">
+                        <a href="/jobs" class="filter-clear">Clear</a>
+                    </th:block>
+                </div>
+            </form>
+
+            <!-- Job cards -->
+            <div class="job-list" th:if="${!jobs.isEmpty()}">
+                <a th:each="job : ${jobs}" th:href="@{/jobs/{id}(id=${job.id})}" class="job-card">
+                    <div class="job-card-header">
+                        <div class="company-avatar" th:text="${#strings.substring(job.company, 0, 1)}">R</div>
+                        <div class="job-card-meta">
+                            <h2 class="job-card-title" th:text="${job.title}">Job Title</h2>
+                            <span class="job-card-company" th:text="${job.company}">Company</span>
+                        </div>
+                    </div>
+                    <div class="job-card-details">
+                        <span class="job-detail"><i class="bi bi-geo-alt"></i> <span th:text="${job.location}">Location</span></span>
+                        <span class="job-detail" th:if="${job.remote}"><i class="bi bi-globe2"></i> <span>Remote</span></span>
+                    </div>
+                    <div class="job-card-skills">
+                        <span th:each="skill : ${#strings.arraySplit(job.skills, ',')}" class="skill-tag" th:text="${#strings.trim(skill)}">Skill</span>
+                    </div>
+                    <div class="job-card-footer">
+                        <span class="job-date" th:text="${#temporals.format(job.datePosted, 'MMM d, yyyy')}">Date</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Empty -->
+            <div class="empty-state" th:if="${jobs.isEmpty()}">
+                <i class="bi bi-search empty-icon"></i>
+                <h3>No jobs found</h3>
+                <p>Try adjusting your search or filters.</p>
+                <a href="/jobs" class="btn btn-accent">View All Jobs</a>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination-bar" th:if="${totalPages > 1}">
+                <a th:href="@{/jobs(search=${search}, skill=${selectedSkill}, remoteOnly=${remoteOnly}, page=${currentPage - 1})}"
+                   class="page-link" th:if="${currentPage > 0}">
+                    <i class="bi bi-chevron-left"></i> Previous
+                </a>
+                <span class="page-info" th:text="'Page ' + (${currentPage} + 1) + ' of ' + ${totalPages}">Page 1 of 1</span>
+                <a th:href="@{/jobs(search=${search}, skill=${selectedSkill}, remoteOnly=${remoteOnly}, page=${currentPage + 1})}"
+                   class="page-link" th:if="${currentPage + 1 < totalPages}">
+                    Next <i class="bi bi-chevron-right"></i>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Footer -->
+        <div th:insert="~{fragments/footer :: footer}"></div>
+    </main>
+</div>
+
+<!-- Scripts -->
+<div th:replace="~{fragments/footer :: scripts}"></div>
+</body>
+</html>
