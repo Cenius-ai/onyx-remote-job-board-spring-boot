@@ -1,6 +1,7 @@
 # Onyx Remote Job Board — Spring Boot marketplace platform reference implementation
 
-**Onyx Remote Job Board** is a free, open-source marketplace platform built with Spring Boot. We will build a server-rendered web application for browsing remote tech job listings. Run it locally, deploy it as a self-hosted marketplace platform, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/onyx-remote-job-board?ref=gh&utm_campaign=onyx-remote-job-board-spring-boot) to make it your own — the whole application (code, design, seeded demo data) ships in this repository under the Apache-2.0 license.
+Need a self-hosted marketplace platform? **Onyx Remote Job Board** is the open-source answer: a Spring Boot project you can clone, run, and own. We will build a server-rendered web application for browsing remote tech job listings. Every Onyx Remote Job Board line of code is here — no stripped demo, no paywalled features. Apache-2.0-licensed; [remix Onyx Remote Job Board on cenius.ai](https://cenius.ai/marketplace/p/onyx-remote-job-board?ref=gh&utm_campaign=onyx-remote-job-board-spring-boot) for a bespoke custom version.
+
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Stack](https://img.shields.io/badge/Stack-Spring%20Boot-3b82f6) [![Built with cenius.ai](https://img.shields.io/badge/Built%20with-cenius.ai-8b5cf6)](https://cenius.ai)
 
@@ -16,19 +17,11 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ![Onyx Remote Job Board demo — marketplace platform built with Spring Boot](.github/media/hero_flagship.gif)
 
-▶ **[Watch the full demo video](https://cenius.ai/marketplace/p/onyx-remote-job-board?ref=gh&utm_campaign=onyx-remote-job-board-spring-boot)** — the complete walkthrough, playing on the project's cenius.ai page · [MP4 file](.github/media/demo.mp4)
+▶ **[Video walkthrough](https://cenius.ai/marketplace/p/onyx-remote-job-board?ref=gh&utm_campaign=onyx-remote-job-board-spring-boot)** — see the app in action on the cenius.ai project page · [MP4 file](.github/media/demo.mp4)
 
 ## Screenshots
 
 <img src=".github/media/shot-1.png" width="32%" alt="Onyx Remote Job Board marketplace platform screenshot 1"/> <img src=".github/media/shot-2.png" width="32%" alt="Onyx Remote Job Board marketplace platform screenshot 2"/> <img src=".github/media/shot-3.png" width="32%" alt="Onyx Remote Job Board marketplace platform screenshot 3"/>
-
-## Features
-
-- Browse job listings with search and filter
-- View job detail
-- Light/dark theme toggle
-- Responsive design
-- About page
 
 ## Quick start
 
@@ -70,31 +63,39 @@ Press `Ctrl+C` in the terminal where `./mvnw spring-boot:run` was executed.
 
 _Full guide: [`USAGE.md`](USAGE.md)_
 
+## Features
+
+- Browse job listings with search and filter
+- View job detail
+- Light/dark theme toggle
+- Responsive design
+- About page
+
 ## Architecture
 
-Spring Boot application, delivered as a complete, runnable project (44 files). Top-level layout: `src/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
+A self-contained Spring Boot project (44 files): top-level directories include `src/`. Run `./install.sh` once to install packages and populate demo data — the app is ready to use immediately after. For environment-specific setup, see [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
-### How do I self-host Onyx Remote Job Board?
+### Can I deploy Onyx Remote Job Board on my own infrastructure?
 
 `git clone` + `./install.sh` gets you a running instance — the install script provisions dependencies and demo data. Full steps live in [`INSTALL.md`](INSTALL.md); nothing external is needed to try it.
-
-### What powers Onyx Remote Job Board under the hood?
-
-Onyx Remote Job Board is a Spring Boot application — and this repository holds the complete, runnable source, not a stripped-down sample. Highlights include responsive design.
-
-### Is Onyx Remote Job Board free for commercial use?
-
-It is. Apache-2.0 licensing means you can build a product on it, sell it, or use it inside a company with no fees. Details: [LICENSE](LICENSE).
-
-### How do I make Onyx Remote Job Board my own brand?
-
-Yes. You can edit the source directly under the MIT license, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/onyx-remote-job-board?ref=gh&utm_campaign=onyx-remote-job-board-spring-boot) — the platform route grants full rebrand and relicense rights over your derivative.
 
 ### How can I customize Onyx Remote Job Board without editing code?
 
 Open it on [cenius.ai](https://cenius.ai/marketplace/p/onyx-remote-job-board?ref=gh&utm_campaign=onyx-remote-job-board-spring-boot) and describe the changes you want in plain English — the platform modifies the app and gives you a new, downloadable build.
+
+### How do I customise Onyx Remote Job Board's branding?
+
+Rebranding is straightforward under the MIT license — change what you want in the source. Or [open it on cenius.ai](https://cenius.ai/marketplace/p/onyx-remote-job-board?ref=gh&utm_campaign=onyx-remote-job-board-spring-boot): the platform handles the changes and grants full rebrand rights on the result.
+
+### What powers Onyx Remote Job Board under the hood?
+
+Powered by Spring Boot. This repo is the real thing — full source, seed data, and all — ready to clone and start up. Highlights include responsive design.
+
+### Is Onyx Remote Job Board free for commercial use?
+
+It is. Apache-2.0 licensing means you can build a product on it, sell it, or use it inside a company with no fees. Details: [LICENSE](LICENSE).
 
 ## License & rebranding
 
